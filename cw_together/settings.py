@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'theme', # app used to load tailwind styles
     'users', # users app
     'games_ready_to_delete', # games app
+    'api',
+    'rest_framework'
     
 ]
 
