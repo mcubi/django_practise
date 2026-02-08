@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'api',
     'rest_framework',
     'memes_generator',
+    'chatbot',
     
     
 ]

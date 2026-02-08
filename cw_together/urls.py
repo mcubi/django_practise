@@ -29,6 +29,7 @@ urlpatterns = [
     path('__reload__/', include('django_browser_reload.urls')),
     path('api/', include('api.urls')),
     path('memillos/', include('memes_generator.urls')),
+    path('chatbot/', include('chatbot.urls')),
 ]
 
 # Serving media files during development - DEUD: Admin only for now ! @poor users

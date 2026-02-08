@@ -1,0 +1,49 @@
+<!doctype html>
+{% extends "base.html" %} {% block content %}
+
+<div
+  class="min-h-screen bg-gray-900 text-gray-100 px-6 py-10 flex flex-col items-center"
+>
+  <!-- Título -->
+  <h1 class="text-3xl font-bold mb-8 text-center tracking-wide">
+    Chatbot Django
+  </h1>
+
+  <!-- Contenedor del chat -->
+  <div class="w-full max-w-2xl bg-gray-800 rounded-xl shadow-lg p-6 space-y-6">
+    <!-- Formulario -->
+    <form method="POST" class="space-y-4">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="prompt" class="block mb-1 font-medium">Prompt:</label>
+        <textarea
+          name="prompt"
+          id="prompt"
+          placeholder="Ej: ¿How do I change the actual branch in my git project?"
+          class="w-full bg-gray-700 text-gray-100 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none"
+          rows="4"
+        >
+{% if user_prompt %}{{ user_prompt }}{% endif %}</textarea
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200"
+      >
+        Submit to Gemini
+      </button>
+    </form>
+
+    <!-- Respuesta -->
+    {% if response %}
+    <div class="response-box bg-gray-700 rounded-lg p-4 shadow-inner">
+      <p class="font-semibold mb-2 text-indigo-300">Gemini output:</p>
+      <p class="whitespace-pre-line">{{ response|linebreaks }}</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
