@@ -9,6 +9,21 @@
     {% tailwind_css %}
   </head>
 
+  <!-- Google tag (gtag.js) -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-SRKFCBFPMB"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-SRKFCBFPMB");
+  </script>
+
   <body
     class="min-h-screen bg-gradient-to-b from-gray-500 via-zinc-900 to-neutral-800 text-white font-sans leading-normal tracking-normal"
   >
