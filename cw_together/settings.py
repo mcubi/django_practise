@@ -46,7 +46,9 @@ INSTALLED_APPS = [
     'users', # users app
     'games_ready_to_delete', # games app
     'api',
-    'rest_framework'
+    'rest_framework',
+    'memes_generator',
+    
     
 ]
 

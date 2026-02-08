@@ -28,6 +28,7 @@ urlpatterns = [
     path('games_ready_to_delete/', include('games_ready_to_delete.urls')),
     path('__reload__/', include('django_browser_reload.urls')),
     path('api/', include('api.urls')),
+    path('memillos/', include('memes_generator.urls')),
 ]
 
 # Serving media files during development - DEUD: Admin only for now ! @poor users

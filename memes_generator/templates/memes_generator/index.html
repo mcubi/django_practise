@@ -1,0 +1,36 @@
+<!doctype html>
+{% extends "base.html" %} {% block content %}
+
+<div class="min-h-screen bg-gray-900 text-gray-100 px-6 py-10">
+  <h1 class="text-2xl font-bold text-center mb-6 tracking-wide">
+    😂 Meme gallery
+  </h1>
+
+  <div
+    class="grid gap-2 grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10"
+  >
+    {% for meme in memes %}
+    <div
+      class="bg-gray-800 rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:scale-105 transition-transform duration-200"
+    >
+      <div class="w-full h-20 overflow-hidden">
+        <img
+          src="{{ meme.url }}"
+          alt="{{ meme.name }}"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="p-1">
+        <span
+          class="block text-[0.6rem] font-medium text-center text-gray-300 truncate"
+        >
+          {{ meme.name }}
+        </span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
