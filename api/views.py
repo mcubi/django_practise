@@ -1,11 +1,11 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404
 
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from rest_framework import status;
+from rest_framework import status
 from datetime import datetime
 from .serializer import StatusSerializer, ErrorSerializer
-from .models import ErrorReport;
+from .models import ErrorReport
 
 
 # STATUS
@@ -24,7 +24,7 @@ def get_errors(request):
 
 @api_view(['GET'])
 def get_error_from_code(request, code):
- e = ErrorReport.objects.get(code = code)
+ e = get_object_or_404(ErrorReport, code=code)
  
  return Response(ErrorSerializer(e).data)
 
@@ -43,19 +43,20 @@ def create_error(request):
 
 @api_view(['PUT', 'DELETE'])
 def object_update(request, code):
-    try:
-        obj = ErrorReport.objects.get(code=code) 
-        
-    except ErrorReport.DoesNotExist:
-        return Response(status=status.HTTP_404_NOT_FOUND) 
+    obj = get_object_or_404(ErrorReport, code=code)
+
 
     if request.method == 'PUT':
-        serialized_data = ErrorSerializer(obj, data=request.data)
-        
-        if serialized_data.is_valid():
-            serialized_data.save()
-            return Response(serialized_data.data)
-        return Response(serialized_data.errors, status=status.HTTP_400_BAD_REQUEST)
+        serializer = ErrorSerializer(obj, data=request.data)
+
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
 
     if request.method == 'DELETE':
         obj.delete()
